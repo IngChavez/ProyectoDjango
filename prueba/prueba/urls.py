@@ -26,7 +26,8 @@ urlpatterns = [
     path('ejemplo/',views.ejemplo,name="Ejemplo"),
     path('formulario/',views.formulario,name="Formulario"),
     path('registrar/',views_registros.registrar,name="Registrar"),
-    path('contacto/',views_registros.contacto,name="Contacto")
+    path('contacto/',views_registros.contacto,name="Contacto"),
+    path('consultaContacto/',views_registros.consultaContacto,name="ConsultaContacto"),
 ]
 
 
