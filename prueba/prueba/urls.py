@@ -28,7 +28,31 @@ urlpatterns = [
     path('registrar/',views_registros.registrar,name="Registrar"),
     path('contacto/',views_registros.contacto,name="Contacto"),
     path('consultaContacto/',views_registros.consultaContacto,name="ConsultaContacto"),
-]
+    path('eliminarComentario/<int:id>/',views_registros.eliminarComentarioContacto,name='Eliminar'),
+    path('editarComentario/<int:id>/',views_registros.editarComentarioContacto,name='Editar'), 
+    path('editarComentario/<int:id>/',views_registros.consultarComentarioIndividual,name='ConsultaIndividual'),
+    path('consultas/',views_registros.consultas,name="Consultas"),
+    path('consulta1/',views_registros.consulta1,name="Consulta1"),
+    path('consulta2/',views_registros.consulta2,name="Consulta2"),
+    path('consulta3/',views_registros.consulta3,name="Consulta3"),
+    path('consultas5/',views_registros.consultar5,name="Consulta5"),
+    path('consultas6/',views_registros.consultar6,name="Consulta6"),
+    path('consultas7/',views_registros.consultar7,name="Consulta7"),
+    path('consultasSQL',views_registros.consultasSQL,name="sql"),
+    path('consultas8/',views_registros.consultar8,name="Consulta8"),
+    path('consultas9/',views_registros.consultar9,name="Consulta9"),
+    path('consultaContactoFechas/', views_registros.consultaContactoFechas, name="ConsultaContactoFechas"),
+    path('consultaContactoRegex/', views_registros.consultaContactoRegex, name="ConsultaContactoRegex"),
+    path('consultaContactoUsuario/', views_registros.consultaContactoUsuario, name="ConsultaContactoUsuario"),
+    path('consultaContactoTerminaEn/', views_registros.consultaContactoTerminaEn, name="ConsultaContactoTerminaEn"),
+    path('consultaContactoExcluirUsuario/', views_registros.consultaContactoExcluirUsuario, name="ConsultaContactoExcluirUsuario"),
+    path('consultaContactoFechasSQL/', views_registros.consultaContactoFechasSQL, name="ConsultaContactoFechasSQL"),
+    path('consultaContactoRegexSQL/', views_registros.consultaContactoRegexSQL, name="ConsultaContactoRegexSQL"),
+    path('consultaContactoUsuarioSQL/', views_registros.consultaContactoUsuarioSQL, name="ConsultaContactoUsuarioSQL"),
+    path('consultaContactoTerminaEnSQL/', views_registros.consultaContactoTerminaEnSQL, name="ConsultaContactoTerminaEnSQL"),
+    path('consultaContactoExcluirUsuarioSQL/', views_registros.consultaContactoExcluirUsuarioSQL, name="ConsultaContactoExcluirUsuarioSQL"),
+    path('subir', views_registros.archivos, name='Subir'),
+]   
 
 
 if settings.DEBUG:

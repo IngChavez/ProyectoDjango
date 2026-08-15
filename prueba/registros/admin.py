@@ -6,10 +6,18 @@ from .models import ComentarioContacto
 # Register your models here.
 class AdministrarModelo(admin.ModelAdmin):
     readonly_fields = ('created','updated')
-    list_display = ('matricula', 'nombre', 'carrera','turno')
+    list_display = ('matricula', 'nombre', 'carrera','turno','created')
     search_fields = ('matricula','nombre','carrera','turno')
     date_hierarchy = 'created'
     list_filter = ('carrera','turno')
+
+    def get_readonly_fields(self, request, obj=None):
+        if request.user.groups.filter(name='Usuarios').exists():
+            return ('matricula','carrera','turno')
+        elif request.user.groups.filter(name='actividad').exists():
+            return ('matricula','turno')
+        else:
+         return ('created','updated')
 
 admin.site.register(Alumnos,AdministrarModelo)
 
